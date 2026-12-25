@@ -1,0 +1,148 @@
+{
+  "tool": "rsverify",
+  "version": "0.1.0",
+  "repository": "/workspace/catalyst-grant/samples/pybids",
+  "generated_at": "2026-12-25T00:37:48Z",
+  "summary": {
+    "present": 10,
+    "gap": 0,
+    "attention": 0,
+    "info": 3
+  },
+  "findings": [
+    {
+      "check": "license",
+      "title": "Open license",
+      "status": "present",
+      "summary": "License file found; text matches MIT.",
+      "evidence": [
+        "LICENSE"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "citation",
+      "title": "Citation and archive metadata",
+      "status": "present",
+      "summary": "Citation or archive metadata found.",
+      "evidence": [
+        ".zenodo.json"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "tests",
+      "title": "Automated tests",
+      "status": "present",
+      "summary": "29 test file(s) found (first 8 listed). Presence is not evidence that tests are meaningful.",
+      "evidence": [
+        "src/bids/layout/tests/test_db.py",
+        "src/bids/layout/tests/test_layout.py",
+        "src/bids/layout/tests/test_layout_on_examples.py",
+        "src/bids/layout/tests/test_models.py",
+        "src/bids/layout/tests/test_path_building.py",
+        "src/bids/layout/tests/test_remote_bids.py",
+        "src/bids/layout/tests/test_rootpath.py",
+        "src/bids/layout/tests/test_schema_config.py"
+      ],
+      "review_question": "Do the tests check scientific results (known values, conservation, analytic limits), or only that the code runs?"
+    },
+    {
+      "check": "assertions",
+      "title": "Assertions inside tests",
+      "status": "present",
+      "summary": "29 of 29 test file(s) contain a recognizable assertion.",
+      "evidence": [],
+      "review_question": ""
+    },
+    {
+      "check": "ci",
+      "title": "Continuous integration",
+      "status": "present",
+      "summary": "5 CI configuration file(s); 3 appear to run tests.",
+      "evidence": [
+        ".github/workflows/build-test-deploy.yml",
+        ".github/workflows/docs.yml",
+        ".github/workflows/prerelease.yml"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "coverage",
+      "title": "Coverage measurement",
+      "status": "present",
+      "summary": "Coverage measurement configured.",
+      "evidence": [
+        ".github/workflows/build-test-deploy.yml",
+        ".github/workflows/prerelease.yml",
+        "codecov.yml"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "dependencies",
+      "title": "Reproducible dependencies",
+      "status": "present",
+      "summary": "Lock file found, so installed versions can be reproduced.",
+      "evidence": [
+        "uv.lock"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "environment",
+      "title": "Recorded computing environment",
+      "status": "info",
+      "summary": "No Dockerfile, environment.yml, or runtime pin found.",
+      "evidence": [],
+      "review_question": "Is the environment needed to rerun the software recorded anywhere?"
+    },
+    {
+      "check": "docs",
+      "title": "README with usage instructions",
+      "status": "present",
+      "summary": "README mentions installation and usage or examples.",
+      "evidence": [
+        "README.md"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "review",
+      "title": "Contribution and review guidance",
+      "status": "present",
+      "summary": "Contribution or review guidance found.",
+      "evidence": [
+        "CONTRIBUTING.md"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "ai_guidance",
+      "title": "Guidance for AI-assisted contributions",
+      "status": "info",
+      "summary": "No AGENTS.md, copilot instructions, or AI policy found. Many projects do not have one yet.",
+      "evidence": [],
+      "review_question": "If contributors use AI coding tools, should the project say how generated changes must be tested and disclosed?"
+    },
+    {
+      "check": "changelog",
+      "title": "Change history",
+      "status": "present",
+      "summary": "Changelog found.",
+      "evidence": [
+        "CHANGELOG.rst"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "provenance",
+      "title": "AI provenance in commit history",
+      "status": "info",
+      "summary": "None of 1 inspected commit(s) declare AI assistance. Absence of a trailer does not mean AI was not used. History is shallow, so only the fetched commits were inspected.",
+      "evidence": [],
+      "review_question": ""
+    }
+  ],
+  "note": "rsverify reports evidence about verification practices. It does not certify correctness."
+}

@@ -1,0 +1,41 @@
+name: rsverify
+description: Audit a research software repository for verification and reproducibility practices and write a Markdown report.
+inputs:
+  path:
+    description: Repository path to audit.
+    default: "."
+  output:
+    description: Where to write the Markdown report.
+    default: "rsverify-report.md"
+  fail-on-gap:
+    description: Fail the job if any check is reported as a gap.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install rsverify
+      shell: bash
+      run: python -m pip install "${{github.action_path}}"
+    - name: Run audit
+      shell: bash
+      env:
+        RSV_PATH: ${{inputs.path}}
+        RSV_OUTPUT: ${{inputs.output}}
+        RSV_FAIL: ${{inputs.fail-on-gap}}
+      run: |
+        args=(--output "$RSV_OUTPUT")
+        if [ "$RSV_FAIL" = "true" ]; then args+=(--fail-on-gap); fi
+        rsverify "$RSV_PATH" "${args[@]}"
+        {
+          echo "## rsverify report"
+          cat "$RSV_OUTPUT"
+        } >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload report
+      uses: actions/upload-artifact@v4
+      with:
+        name: rsverify-report
+        path: ${{inputs.output}}

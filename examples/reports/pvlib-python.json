@@ -1,0 +1,160 @@
+{
+  "tool": "rsverify",
+  "version": "0.1.0",
+  "repository": "/workspace/catalyst-grant/samples/pvlib-python",
+  "generated_at": "2026-12-25T00:37:48Z",
+  "summary": {
+    "present": 10,
+    "gap": 0,
+    "attention": 1,
+    "info": 2
+  },
+  "findings": [
+    {
+      "check": "license",
+      "title": "Open license",
+      "status": "present",
+      "summary": "License file found; text matches BSD.",
+      "evidence": [
+        "LICENSE"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "citation",
+      "title": "Citation and archive metadata",
+      "status": "present",
+      "summary": "No citation metadata file, but the README gives a recommended citation.",
+      "evidence": [
+        "README.md"
+      ],
+      "review_question": "Consider adding CITATION.cff so citation tools can read it."
+    },
+    {
+      "check": "tests",
+      "title": "Automated tests",
+      "status": "present",
+      "summary": "59 test file(s) found (first 8 listed). Presence is not evidence that tests are meaningful.",
+      "evidence": [
+        "tests/test__deprecation.py",
+        "tests/test_albedo.py",
+        "tests/test_atmosphere.py",
+        "tests/test_clearsky.py",
+        "tests/test_iam.py",
+        "tests/test_inverter.py",
+        "tests/test_irradiance.py",
+        "tests/test_location.py"
+      ],
+      "review_question": "Do the tests check scientific results (known values, conservation, analytic limits), or only that the code runs?"
+    },
+    {
+      "check": "assertions",
+      "title": "Assertions inside tests",
+      "status": "present",
+      "summary": "59 of 59 test file(s) contain a recognizable assertion.",
+      "evidence": [],
+      "review_question": ""
+    },
+    {
+      "check": "ci",
+      "title": "Continuous integration",
+      "status": "present",
+      "summary": "7 CI configuration file(s); 2 appear to run tests.",
+      "evidence": [
+        ".github/workflows/pytest-remote-data.yml",
+        ".github/workflows/pytest.yml"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "coverage",
+      "title": "Coverage measurement",
+      "status": "present",
+      "summary": "Coverage measurement configured.",
+      "evidence": [
+        ".coveragerc",
+        ".github/workflows/pytest-remote-data.yml",
+        ".github/workflows/pytest.yml",
+        "codecov.yml"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "dependencies",
+      "title": "Reproducible dependencies",
+      "status": "attention",
+      "summary": "Dependencies are declared but no lock file or version pins were found.",
+      "evidence": [
+        "ci/requirements-py3.11-min.yml",
+        "ci/requirements-py3.11.yml",
+        "ci/requirements-py3.12.yml",
+        "ci/requirements-py3.13.yml",
+        "ci/requirements-py3.14.yml",
+        "pyproject.toml"
+      ],
+      "review_question": "Could a rerun months later install different library versions and change results?"
+    },
+    {
+      "check": "environment",
+      "title": "Recorded computing environment",
+      "status": "present",
+      "summary": "Container, environment, or runtime specification found.",
+      "evidence": [
+        "ci/requirements-py3.11-min.yml",
+        "ci/requirements-py3.11.yml",
+        "ci/requirements-py3.12.yml",
+        "ci/requirements-py3.13.yml",
+        "ci/requirements-py3.14.yml"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "docs",
+      "title": "README with usage instructions",
+      "status": "present",
+      "summary": "README mentions installation and usage or examples.",
+      "evidence": [
+        "README.md"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "review",
+      "title": "Contribution and review guidance",
+      "status": "present",
+      "summary": "Contribution or review guidance found.",
+      "evidence": [
+        ".github/CONTRIBUTING.md",
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "ai_guidance",
+      "title": "Guidance for AI-assisted contributions",
+      "status": "present",
+      "summary": "Instructions or policy for AI coding tools found.",
+      "evidence": [
+        "AGENTS.md"
+      ],
+      "review_question": ""
+    },
+    {
+      "check": "changelog",
+      "title": "Change history",
+      "status": "info",
+      "summary": "No changelog at the repository root.",
+      "evidence": [],
+      "review_question": ""
+    },
+    {
+      "check": "provenance",
+      "title": "AI provenance in commit history",
+      "status": "info",
+      "summary": "None of 1 inspected commit(s) declare AI assistance. Absence of a trailer does not mean AI was not used. History is shallow, so only the fetched commits were inspected.",
+      "evidence": [],
+      "review_question": ""
+    }
+  ],
+  "note": "rsverify reports evidence about verification practices. It does not certify correctness."
+}
